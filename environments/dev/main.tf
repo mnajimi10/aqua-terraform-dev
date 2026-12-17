@@ -1,20 +1,13 @@
-resource "google_storage_bucket" "bronze" {
-  name          = var.bucket_name
-  location      = var.region
-  project       = var.project_id
-  force_destroy = false
+module "storage" {
+  source = "../../modules/storage"
 
-  uniform_bucket_level_access = true
+  project_id  = var.project_id
+  region      = var.region
+  bucket_name = var.bucket_name
+  environment = "dev"
+}
 
-  public_access_prevention = "enforced"
-
-  labels = {
-    project     = "aqua"
-    environment = "dev"
-    managed_by  = "terraform"
-  }
-
-  versioning {
-  enabled = true
-  }
+moved {
+  from = google_storage_bucket.bronze
+  to   = module.storage.google_storage_bucket.bronze
 }

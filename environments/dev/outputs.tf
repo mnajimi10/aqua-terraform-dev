@@ -9,3 +9,8 @@ output "bucket_url" {
 output "bucket_location" {
   value = module.storage.bucket_location
 }
+
+output "terraform_service_account" {
+  description = "Terraform Service Account email"
+  value       = module.iam.service_account_email
+}

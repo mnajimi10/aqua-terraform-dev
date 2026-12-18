@@ -1,3 +1,14 @@
+module "iam" {
+  source = "../../modules/iam"
+
+  project_id          = var.project_id
+  account_id          = "terraform-deployer"
+  display_name        = "Terraform Deployer"
+  impersonator_member = "user:mimoune.najimi@gmail.com"
+  state_bucket_name   = "aqua-terraform-state-426686199695"
+}
+
+
 module "storage" {
   source = "../../modules/storage"
 
